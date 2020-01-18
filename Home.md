@@ -1,1 +1,4 @@
-Welcome to the DYFStoreKit_Swift wiki!
+- Read the README for an introduction to DYFStore.
+- Run the demo project on a device.
+- Read the code documentation.
+- Learn more about receipt verification and transaction persistence.
