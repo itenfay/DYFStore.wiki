@@ -1,4 +1,4 @@
 - Read the [README](https://github.com/dgynfi/DYFStore/blob/master/README.md) for an introduction to `DYFStore`.
 - Run the [Demo Project](https://github.com/dgynfi/DYFStore) on a device.
-- Read the [Code Documentation](http://cocoadocs.org/docsets/DYFStore).
+- Read the [Documentation](http://cocoadocs.org/docsets/DYFStore).
 - Learn more about [Receipt Verification](https://github.com/dgynfi/DYFStore/wiki/Receipt-verification) and [Transaction Persistence](https://github.com/dgynfi/DYFStore/wiki/Transaction-persistence).
