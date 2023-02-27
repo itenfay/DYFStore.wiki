@@ -18,9 +18,9 @@ lazy var receiptVerifier: DYFStoreReceiptVerifier = {
 The receipt verifier delegates receipt verification, enabling you to provide your own implementation using the `DYFStoreReceiptVerifierDelegate` protocol:
 
 ```
-@objc func verifyReceiptDidFinish(_ verifier: DYFStoreReceiptVerifier, didReceiveData data: [String : Any])
+public func verifyReceiptDidFinish(_ verifier: DYFStoreReceiptVerifier, didReceiveData data: [String : Any]) {}
 
-@objc func verifyReceipt(_ verifier: DYFStoreReceiptVerifier, didFailWithError error: NSError)
+public func verifyReceipt(_ verifier: DYFStoreReceiptVerifier, didFailWithError error: NSError) {}
 ```
 
 You can start verifying the in-app purchase receipt. 
@@ -28,6 +28,8 @@ You can start verifying the in-app purchase receipt.
 ```
 // Fetches the data of the bundle’s App Store receipt. 
 let data = receiptData
+or
+let data = try? Data(contentsOf: DYFStore.receiptURL())
 
 self.receiptVerifier.verifyReceipt(data)
 
