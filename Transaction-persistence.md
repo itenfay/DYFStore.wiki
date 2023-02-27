@@ -1,5 +1,5 @@
 
-`DYFStore` provides two optional reference implementations for storing transactions in the Keychain(`DYFStoreKeychainPersistence`) or in `NSUserDefaults`(`DYFStoreUserDefaultsPersistence`). 
+`DYFStore` provides an optional reference implementation for storing transactions in `NSUserDefaults`(`DYFStoreUserDefaultsPersistence`).  
 
 When the client crashes during the payment process, it is particularly important to store transaction information. When `StoreKit` notifies the uncompleted payment again, it takes the data directly from keychain and performs the receipt verification until the transaction is completed.
 
@@ -7,21 +7,16 @@ When the client crashes during the payment process, it is particularly important
 
 ```
 func storeReceipt() {
-
     guard let url = DYFStore.receiptURL() else {
         self.refreshReceipt()
         return
     }
-    
     do {
         let data = try Data(contentsOf: url)
-        
         let info = self.purchaseInfo!
-        let store = DYFStore.default
-        let persister = store.keychainPersister!
+        let persister =  DYFStoreUserDefaultsPersistence()
         
         let transaction = DYFStoreTransaction()
-        
         if info.state! == .succeeded {
             transaction.state = DYFStoreTransactionState.purchased.rawValue
         } else if info.state! == .restored {
@@ -38,18 +33,10 @@ func storeReceipt() {
         transaction.transactionReceipt = data.base64EncodedString()
         persister.storeTransaction(transaction)
         
-        // Makes the backup data.
-        let uPersister = DYFStoreUserDefaultsPersistence()
-        if !uPersister.containsTransaction(info.transactionIdentifier!) {
-            uPersister.storeTransaction(transaction)
-        }
-        
         self.verifyReceipt(data)
     } catch let error {
-        
         DYFStoreLog("error: \(error.localizedDescription)")
         self.refreshReceipt()
-        
         return
     }
 }
@@ -58,27 +45,27 @@ func storeReceipt() {
 ### Remove transaction
 
 ```
-DispatchQueue.main.asyncAfter(delay: 1.5) {
-    let info = self.purchaseInfo!
-    let store = DYFStore.default
-    let persister = store.keychainPersister!
-    let identifier = info.transactionIdentifier!
-    
-    if info.state! == .restored {
-        
-        let transaction = store.extractRestoredTransaction(identifier)
-        store.finishTransaction(transaction)
-        
-    } else {
-        
-        let transaction = store.extractPurchasedTransaction(identifier)
-        // The transaction can be finished only after the client and server adopt secure communication and data encryption and the receipt verification is passed. In this way, we can avoid refreshing orders and cracking in-app purchase. If we were unable to complete the verification, we want `StoreKit` to keep reminding us that there are still outstanding transactions.
-        store.finishTransaction(transaction)
-    }
-    
-    persister.removeTransaction(identifier)
-    if let id = info.originalTransactionIdentifier {
-        persister.removeTransaction(id)
-    }
+let info = self.purchaseInfo!
+let store = DYFStore.default
+let persister = DYFStoreUserDefaultsPersistence()
+let identifier = info.transactionIdentifier!
+
+if info.state! == .restored {
+    let transaction = store.extractRestoredTransaction(identifier)
+    store.finishTransaction(transaction)
+} else {
+    let transaction = store.extractPurchasedTransaction(identifier)
+    // The transaction can be finished only after the receipt verification passed under the client and the server can adopt the communication of security and data encryption. In this way, we can avoid refreshing orders and cracking in-app purchase. If we were unable to complete the verification we want StoreKit to keep reminding us of the transaction.
+    store.finishTransaction(transaction)
+}
+
+persister.removeTransaction(identifier)
+
+if let id = info.originalTransactionIdentifier {
+    persister.removeTransaction(id)
 }
 ```
+
+### Demo
+
+To learn more, please view the [demo](https://github.com/chenxing640/DYFStore.git).
