@@ -1,4 +1,3 @@
-
 `DYFStore` doesn't perform receipt verification by default, but provides reference implementations. You can implement your own custom verification or use the reference verifier provided by the library.
 
 The reference verifier is outlined below. 
@@ -19,7 +18,6 @@ The receipt verifier delegates receipt verification, enabling you to provide you
 
 ```
 public func verifyReceiptDidFinish(_ verifier: DYFStoreReceiptVerifier, didReceiveData data: [String : Any]) {}
-
 public func verifyReceipt(_ verifier: DYFStoreReceiptVerifier, didFailWithError error: NSError) {}
 ```
 
