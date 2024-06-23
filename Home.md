@@ -1,4 +1,4 @@
-- Read the [README](https://github.com/chenxing640/DYFStore/blob/master/README.md) for an introduction to `DYFStore`.
-- Run the [Demo project](https://github.com/chenxing640/DYFStore) on a device.
+- Read the [README](https://github.com/itenfay/DYFStore/blob/master/README.md) for an introduction to `DYFStore`.
+- Run the [Demo project](https://github.com/itenfay/DYFStore) on a device.
 - Read the [Documentation](https://cocoapods.org/pods/DYFStore).
-- Learn more about [Receipt verification](https://github.com/chenxing640/DYFStore/wiki/Receipt-verification) and [Transaction persistence](https://github.com/chenxing640/DYFStore/wiki/Transaction-persistence).
+- Learn more about [Receipt verification](https://github.com/itenfay/DYFStore/wiki/Receipt-verification) and [Transaction persistence](https://github.com/itenfay/DYFStore/wiki/Transaction-persistence).
