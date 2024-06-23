@@ -67,4 +67,4 @@ if let id = info.originalTransactionIdentifier {
 
 ### Demo
 
-To learn more, please view the [demo](https://github.com/chenxing640/DYFStore.git).
+To learn more, please view the [demo](https://github.com/itenfay/DYFStore.git).
