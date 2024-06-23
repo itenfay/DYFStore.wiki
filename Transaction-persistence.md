@@ -1,4 +1,3 @@
-
 `DYFStore` provides an optional reference implementation for storing transactions in `NSUserDefaults`(`DYFStoreUserDefaultsPersistence`).  
 
 When the client crashes during the payment process, it is particularly important to store transaction information. When `StoreKit` notifies the uncompleted payment again, it takes the data directly from keychain and performs the receipt verification until the transaction is completed.
