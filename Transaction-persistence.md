@@ -15,22 +15,22 @@ func storeReceipt() {
         let info = self.purchaseInfo!
         let persister =  DYFStoreUserDefaultsPersistence()
         
-        let transaction = DYFStoreTransaction()
+        let tx = DYFStoreTransaction()
         if info.state! == .succeeded {
-            transaction.state = DYFStoreTransactionState.purchased.rawValue
+            tx.state = DYFStoreTransactionState.purchased.rawValue
         } else if info.state! == .restored {
-            transaction.state = DYFStoreTransactionState.restored.rawValue
+            tx.state = DYFStoreTransactionState.restored.rawValue
         }
         
-        transaction.productIdentifier = info.productIdentifier
-        transaction.userIdentifier = info.userIdentifier
-        transaction.transactionTimestamp = info.transactionDate?.timestamp()
-        transaction.transactionIdentifier = info.transactionIdentifier
-        transaction.originalTransactionTimestamp = info.originalTransactionDate?.timestamp()
-        transaction.originalTransactionIdentifier = info.originalTransactionIdentifier
+        tx.productIdentifier = info.productIdentifier
+        tx.userIdentifier = info.userIdentifier
+        tx.transactionTimestamp = info.transactionDate?.timestamp()
+        tx.transactionIdentifier = info.transactionIdentifier
+        tx.originalTransactionTimestamp = info.originalTransactionDate?.timestamp()
+        tx.originalTransactionIdentifier = info.originalTransactionIdentifier
         
-        transaction.transactionReceipt = data.base64EncodedString()
-        persister.storeTransaction(transaction)
+        tx.transactionReceipt = data.base64EncodedString()
+        persister.storeTransaction(tx)
         
         self.verifyReceipt(data)
     } catch let error {
@@ -50,12 +50,12 @@ let persister = DYFStoreUserDefaultsPersistence()
 let identifier = info.transactionIdentifier!
 
 if info.state! == .restored {
-    let transaction = store.extractRestoredTransaction(identifier)
-    store.finishTransaction(transaction)
+    let tx = store.extractRestoredTransaction(identifier)
+    store.finishTransaction(tx)
 } else {
-    let transaction = store.extractPurchasedTransaction(identifier)
+    let tx = store.extractPurchasedTransaction(identifier)
     // The transaction can be finished only after the receipt verification passed under the client and the server can adopt the communication of security and data encryption. In this way, we can avoid refreshing orders and cracking in-app purchase. If we were unable to complete the verification we want StoreKit to keep reminding us of the transaction.
-    store.finishTransaction(transaction)
+    store.finishTransaction(tx)
 }
 
 persister.removeTransaction(identifier)
