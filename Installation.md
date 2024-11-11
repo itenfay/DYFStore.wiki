@@ -7,7 +7,7 @@ pod 'DYFStore'
 Or
 
 ```
-pod 'DYFStore', '~> 2.2.0'
+pod 'DYFStore', '~> 2.3.0'
 ```
 
 This will add the `DYFStore` core to your project. `DYFStore` also provides reference implementations for [Receipt verification](https://github.com/itenfay/DYFStore/wiki/Receipt-verification) and [Transaction persistence](https://github.com/itenfay/DYFStore/wiki/Transaction-persistence).
